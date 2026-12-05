@@ -2,7 +2,9 @@
 
 A three-way invoice review workspace for accounts payable, purchasing and receiving teams. Compare what a supplier billed with what the business ordered and what the warehouse recorded. Open the actual records behind each exception and follow the invoice through correction and approval.
 
-## The case to try first
+[Watch the narrated demo](docs/procurematch-demo.mp4) · [Explore the n8n workflows](#automation-in-n8n) · [Run locally](#run-the-demo) · [Open the Power BI report](powerbi/README.md)
+
+## The $5,200 invoice
 
 A purchase order authorizes **100 units at USD 50**. The warehouse receives **80 units**. The supplier bills **100 units at USD 52**, a face value of **USD 5,200**. Two independent questions need an answer.
 
@@ -34,6 +36,37 @@ flowchart LR
   A --> X[Approved invoice export]
   PG --> B[Power BI management report]
 ```
+
+## Automation in n8n
+
+### Assign new findings
+
+When SQL flags an invoice line, the workflow claims the event and delivers it to the team's local inbox. A failed delivery enters the retry queue.
+
+[![n8n assignment workflow with manual and scheduled triggers, event claim, inbox delivery, and retry path](docs/screenshots/finding-assignment-map.svg)](docs/screenshots/finding-assignment-map.svg)
+
+[Import the assignment workflow](workflows/finding-assignment.json)
+
+### Remind and escalate
+
+The hourly workflow follows up on findings that are still open. It reminds the owner after 24 hours and escalates after 72 hours.
+
+[![n8n overdue workflow showing the hourly check, event claim, inbox delivery, and retry path](docs/screenshots/overdue-reminders-map.svg)](docs/screenshots/overdue-reminders-map.svg)
+
+[Import the reminder and escalation workflow](workflows/overdue-reminders.json) · [Open the n8n setup guide](docs/automation-setup.md)
+
+The maps show the nodes and connections from the exported workflows. The screenshot below shows their delivered assignments, reminders, and escalations in the application.
+
+![Local team inbox with assignment, overdue, and escalation messages](docs/screenshots/team-inbox.png)
+
+<details>
+<summary>See the review queue and approved invoice</summary>
+
+![Review queue with invoice filters and exception counts](docs/screenshots/review-queue.png)
+
+![Approved invoice with a corrected face value of USD 5,000](docs/screenshots/approved-invoice.png)
+
+</details>
 
 ## Run the demo
 
