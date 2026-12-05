@@ -10,8 +10,8 @@ import psycopg
 DEFINITION = Path(__file__).resolve().parent / "Invoice Match Desk.SemanticModel" / "definition"
 SOURCE = re.compile(r'(\t+ +Source = )(?:if pDataMode = "Snapshot" then .*? else )?(PostgreSQL\.Database\(pServer, pDatabase, \[Query = "(.*?)"\]\))')
 PARAMETER = 'expression pDataMode = "Snapshot" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]'
-TYPES = {"string": "text", "int64": "Int64.Type", "double": "number", "decimal": "number",
-         "boolean": "logical", "dateTime": "datetime"}
+TYPES = {"string": "type text", "int64": "Int64.Type", "double": "type number", "decimal": "type number",
+         "boolean": "type logical", "dateTime": "type datetime"}
 
 
 def literal(value):

@@ -23,7 +23,7 @@ table 'Dim Supplier Currency'
 		mode: import
 		source =
 			let
-			    Source = if pDataMode = "Snapshot" then Table.TransformColumnTypes(#table({"supplier_currency_key", "supplier", "currency"}, {{"atlas office|USD", "Atlas Office", "USD"}, {"blue harbor|USD", "Blue Harbor", "USD"}, {"cedar logistics|USD", "Cedar Logistics", "USD"}, {"delta components|USD", "Delta Components", "USD"}, {"meridian components|USD", "Meridian Components", "USD"}}), {{"supplier_currency_key", text}, {"supplier", text}, {"currency", text}}) else PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT DISTINCT lower(btrim(supplier)) || '|' || currency AS supplier_currency_key, supplier, currency FROM supplier_performance ORDER BY supplier, currency"]),
+			    Source = if pDataMode = "Snapshot" then Table.TransformColumnTypes(#table({"supplier_currency_key", "supplier", "currency"}, {{"atlas office|USD", "Atlas Office", "USD"}, {"blue harbor|USD", "Blue Harbor", "USD"}, {"cedar logistics|USD", "Cedar Logistics", "USD"}, {"delta components|USD", "Delta Components", "USD"}, {"meridian components|USD", "Meridian Components", "USD"}}), {{"supplier_currency_key", type text}, {"supplier", type text}, {"currency", type text}}) else PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT DISTINCT lower(btrim(supplier)) || '|' || currency AS supplier_currency_key, supplier, currency FROM supplier_performance ORDER BY supplier, currency"]),
 			    Typed = Source
 			in
 			    Typed
