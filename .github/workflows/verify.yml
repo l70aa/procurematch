@@ -1,0 +1,41 @@
+name: Verify ProcureMatch
+on:
+  push:
+  pull_request:
+
+jobs:
+  reconciliation:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: ci-password
+          POSTGRES_DB: procurematch
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:ci-password@127.0.0.1:5432/procurematch
+      REVIEWER_API_KEY: ci-reviewer-key
+      WORKFLOW_API_KEY: ci-workflow-key
+      PM_TEST_URL: http://127.0.0.1:8792
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Verify SQL against PostgreSQL
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f schema.sql -f matching.sql -f tests/flagship.sql
+      - name: Verify live HTTP and workflow definitions
+        run: |
+          python -m uvicorn app:app --host 127.0.0.1 --port 8792 > /tmp/procurematch.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/procurematch.log' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 --fail --silent "$PM_TEST_URL/api/invoices" > /dev/null
+          python -m unittest discover -s tests -v

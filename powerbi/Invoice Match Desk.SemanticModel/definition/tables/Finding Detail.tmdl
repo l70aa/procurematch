@@ -1,0 +1,77 @@
+table 'Finding Detail'
+	lineageTag: 4348a38f-130c-4bf9-b6a4-e5cfa6945a30
+
+	/// Findings with a recorded resolved timestamp.
+	measure 'Resolved Findings' = CALCULATE(COUNTROWS('Finding Detail'), 'Finding Detail'[status] = "resolved", NOT(ISBLANK('Finding Detail'[resolved_at])))
+		formatString: #,0
+		lineageTag: feb4a83d-a8af-4c1e-a0cb-30429ebf181b
+
+	/// Finding records still open in the selected invoice/date/currency context.
+	measure 'Open Finding Detail' = CALCULATE(COUNTROWS('Finding Detail'), 'Finding Detail'[status] = "open")
+		formatString: #,0
+		lineageTag: 9a1b63b6-3785-4a51-98ea-f8f2feb54155
+
+	column 'finding_id'
+		dataType: string
+		lineageTag: a5af61af-2ad1-4d6b-8184-8d591069696f
+		summarizeBy: none
+		sourceColumn: finding_id
+
+	column 'invoice_id'
+		dataType: string
+		lineageTag: 18ffc27b-c8fe-41a9-9ccf-a3e0197a9409
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+	column 'line_no'
+		dataType: int64
+		lineageTag: d464ec10-d10c-49f3-bce3-b4bbc737d804
+		summarizeBy: none
+		sourceColumn: line_no
+
+	column 'reason'
+		dataType: string
+		lineageTag: 9e92073b-0ecb-4c26-8950-aa4420616dce
+		summarizeBy: none
+		sourceColumn: reason
+
+	column 'owner'
+		dataType: string
+		lineageTag: b6f9a75b-7d6d-4a64-8f4d-935f64f26cbe
+		summarizeBy: none
+		sourceColumn: owner
+
+	column 'status'
+		dataType: string
+		lineageTag: f6ae0cd0-6f68-4c24-91d3-14e016ebd30c
+		summarizeBy: none
+		sourceColumn: status
+
+	column 'amount_cents'
+		dataType: int64
+		lineageTag: d1f12fa5-1655-4c11-8819-2088c1cbab36
+		summarizeBy: none
+		sourceColumn: amount_cents
+
+	column 'first_seen_at'
+		dataType: dateTime
+		lineageTag: 3575ac33-ddef-4375-b03f-41efab6ed764
+		summarizeBy: none
+		sourceColumn: first_seen_at
+
+	column 'resolved_at'
+		dataType: dateTime
+		lineageTag: 27388900-0303-4ba4-9bdc-3e1e7f3d0541
+		summarizeBy: none
+		sourceColumn: resolved_at
+
+	partition 'Finding Detail' = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT finding_id, invoice_id, line_no, reason, owner, status, amount_cents, first_seen_at, resolved_at FROM invoice_findings"]),
+			    Typed = Source
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table

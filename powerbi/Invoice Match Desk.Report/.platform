@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Invoice Match Desk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "916693db-1fa6-4c4d-92bc-c5a76ae65391"
+  }
+}

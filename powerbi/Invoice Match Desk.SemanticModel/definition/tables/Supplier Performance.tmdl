@@ -1,0 +1,120 @@
+table 'Supplier Performance'
+	lineageTag: 3a6f5f1a-4854-4e45-9223-944cf76cb815
+
+	/// Distinct suppliers within the selected currency and report filters.
+	measure 'Supplier Count' = DISTINCTCOUNT('Supplier Performance'[supplier])
+		formatString: #,0
+		lineageTag: 8d37c872-c089-47f3-86fc-97e9317c35e8
+
+	/// Invoice line volume at supplier-currency grain.
+	measure 'Supplier Lines' = SUM('Supplier Performance'[line_count])
+		formatString: #,0
+		lineageTag: 41931734-2da6-4897-ba4a-a4bd8169f2e0
+
+	/// Lines without a first-pass reconciliation exception in the current evidence view.
+	measure 'Matched Lines' = SUM('Supplier Performance'[matched_lines])
+		formatString: #,0
+		lineageTag: c38c29f4-d148-479e-9223-6adcb8848d63
+
+	/// Lines with at least one current reconciliation exception.
+	measure 'Exception Lines' = SUM('Supplier Performance'[exception_lines])
+		formatString: #,0
+		lineageTag: bd4d4121-93ce-42b7-8a13-a331dd6d8e3b
+
+	/// Line records flagged as duplicate invoice activity.
+	measure 'Duplicate Lines' = SUM('Supplier Performance'[duplicate_invoice_lines])
+		formatString: #,0
+		lineageTag: a60156ca-f2d2-41b4-b088-a5d8d2bb69c9
+
+	/// Current line-level no-exception rate; not a supplier quality score.
+	measure 'Current Line Match Rate' = DIVIDE([Matched Lines], [Supplier Lines])
+		formatString: 0.0%
+		lineageTag: 4418f8b6-855f-4d8a-9861-18b688532655
+
+	/// Signed unit-price variance in cents; positive and negative amounts may offset.
+	measure 'Net Price Variance (cents)' = SUM('Supplier Performance'[price_variance_cents])
+		formatString: #,0;(#,0);-
+		lineageTag: 9f102cde-cae8-4fba-a40c-f32d1c710e04
+
+	/// Invoice value in the selected currency; blank when multiple currencies are in scope.
+	measure 'Supplier Invoice Value' = IF(HASONEVALUE('Dim Supplier Currency'[currency]), DIVIDE(SUM('Supplier Performance'[invoice_cents]),100), BLANK())
+		formatString: #,0.00
+		lineageTag: 92f2f23d-ac49-4cde-ad55-dd8de282b891
+
+	column 'supplier'
+		dataType: string
+		lineageTag: cd2db30d-9938-4a66-90f8-ad71e3132909
+		summarizeBy: none
+		sourceColumn: supplier
+
+	column 'currency'
+		dataType: string
+		lineageTag: 61b04d3f-752b-4762-8a88-0cfe60f005a9
+		summarizeBy: none
+		sourceColumn: currency
+
+	column 'invoice_count'
+		dataType: int64
+		lineageTag: 0ffd2a71-759a-4f92-b2df-229de1e115d4
+		summarizeBy: none
+		sourceColumn: invoice_count
+
+	column 'line_count'
+		dataType: int64
+		lineageTag: 2e9895e1-d476-4e3b-9b9f-28d791785b8b
+		summarizeBy: none
+		sourceColumn: line_count
+
+	column 'matched_lines'
+		dataType: int64
+		lineageTag: aa5fd683-4e39-4a3b-bf8d-ba0dce5b62a5
+		summarizeBy: none
+		sourceColumn: matched_lines
+
+	column 'exception_lines'
+		dataType: int64
+		lineageTag: 83ff1fec-721e-429a-bd1c-c9e2498a80ec
+		summarizeBy: none
+		sourceColumn: exception_lines
+
+	column 'duplicate_invoice_lines'
+		dataType: int64
+		lineageTag: 817bac88-b230-47d3-9be9-3924cd7c268e
+		summarizeBy: none
+		sourceColumn: duplicate_invoice_lines
+
+	column 'invoice_cents'
+		dataType: int64
+		lineageTag: 3b34c1b3-226f-47b0-85ef-c12f329e421b
+		summarizeBy: none
+		sourceColumn: invoice_cents
+
+	column 'price_variance_cents'
+		dataType: int64
+		lineageTag: f43bee2f-7e7f-4c25-a523-8dfbe00a03c4
+		summarizeBy: none
+		sourceColumn: price_variance_cents
+
+	column 'match_rate'
+		dataType: double
+		lineageTag: 6dc163c6-5bd1-45fd-930b-159ee1c63246
+		summarizeBy: none
+		sourceColumn: match_rate
+
+	column 'supplier_currency_key'
+		dataType: string
+		lineageTag: 6fb61ede-348f-487e-99cc-df970a0081fb
+		summarizeBy: none
+		sourceColumn: supplier_currency_key
+
+	partition 'Supplier Performance' = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT supplier, currency, invoice_count, line_count, matched_lines, exception_lines, duplicate_invoice_lines, invoice_cents, price_variance_cents, match_rate FROM supplier_performance"]),
+			    AddedKey = Table.AddColumn(Source, "supplier_currency_key", each Text.Lower(Text.Trim([supplier])) & "|" & [currency], type text),
+			    Typed = AddedKey
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table

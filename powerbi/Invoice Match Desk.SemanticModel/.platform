@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Invoice Match Desk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b25a7bd0-39d6-4744-bd8a-bf08153924e0"
+  }
+}

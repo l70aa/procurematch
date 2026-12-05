@@ -1,0 +1,116 @@
+{
+  "name": "ProcureMatch - Overdue Reminders and Escalation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c89202d9-8a78-4f8d-9a77-283cb340345f",
+      "name": "Run Now for Verification",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 80]
+    },
+    {
+      "parameters": { "rule": { "interval": [{ "field": "hours", "hoursInterval": 1 }] } },
+      "id": "7334d07d-1bc7-437c-a01d-69581d9367a9",
+      "name": "Check Overdue Findings Hourly",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 280]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.PROCUREMATCH_API_BASE_URL || 'http://invoice-match-desk:8792') + '/api/workflows/outbox/claim' }}",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "X-Workflow-Key", "value": "={{ $env.WORKFLOW_API_KEY }}" }
+        ] },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { worker_id: 'n8n-overdue-reminders', limit: 50, event_types: ['finding.overdue', 'finding.escalation'] } }}",
+        "options": { "timeout": 30000 }
+      },
+      "id": "0ef40462-a324-47f8-a009-2cae5396c9f1",
+      "name": "Claim Due Reminder and Escalation Events",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 280],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "const events = Array.isArray($json.events) ? $json.events : [];\nreturn events.filter(e => ['finding.overdue', 'finding.escalation'].includes(e.event_type)).map(e => ({ json: { event_id: e.event_id, worker_id: 'n8n-overdue-reminders', idempotency_key: e.idempotency_key }, pairedItem: { item: 0 } }));"
+      },
+      "id": "258a4210-7a4d-477a-8d04-7d4fcba0f264",
+      "name": "Prepare Local Reminder Inbox Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 280]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.PROCUREMATCH_API_BASE_URL || 'http://invoice-match-desk:8792') + '/api/workflows/outbox/' + $json.event_id + '/ack' }}",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "X-Workflow-Key", "value": "={{ $env.WORKFLOW_API_KEY }}" }
+        ] },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { worker_id: $json.worker_id, outcome: 'simulated' } }}",
+        "options": { "timeout": 30000 }
+      },
+      "id": "d3b2db6b-6b2b-45c3-9771-05ec8d80fb04",
+      "name": "Save Reminder to Local Inbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 280],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.PROCUREMATCH_API_BASE_URL || 'http://invoice-match-desk:8792') + '/api/workflows/outbox/' + $('Prepare Local Reminder Inbox Message').item.json.event_id + '/retry' }}",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "X-Workflow-Key", "value": "={{ $env.WORKFLOW_API_KEY }}" }
+        ] },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { worker_id: $('Prepare Local Reminder Inbox Message').item.json.worker_id, error: $json.error?.message || $json.message || 'Inbox write failed' } }}",
+        "options": { "timeout": 30000 }
+      },
+      "id": "38c73a80-2328-401e-b5f7-44be60c97438",
+      "name": "Schedule Reminder Retry",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1180, 430]
+    }
+  ],
+  "connections": {
+    "Run Now for Verification": { "main": [[{ "node": "Claim Due Reminder and Escalation Events", "type": "main", "index": 0 }]] },
+    "Check Overdue Findings Hourly": { "main": [[{ "node": "Claim Due Reminder and Escalation Events", "type": "main", "index": 0 }]] },
+    "Claim Due Reminder and Escalation Events": { "main": [[{ "node": "Prepare Local Reminder Inbox Message", "type": "main", "index": 0 }]] },
+    "Prepare Local Reminder Inbox Message": { "main": [[{ "node": "Save Reminder to Local Inbox", "type": "main", "index": 0 }]] },
+    "Save Reminder to Local Inbox": { "main": [[], [{ "node": "Schedule Reminder Retry", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false
+  },
+  "versionId": "ead99a02-c5bd-42e3-846e-5b536fb5dc84",
+  "meta": { "templateCredsSetupCompleted": true },
+  "tags": []
+}

@@ -1,0 +1,116 @@
+{
+  "name": "ProcureMatch - New Finding Assignment",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6842dd32-19d9-4c94-b0d1-7e4d2cb4f19e",
+      "name": "Run Now for Verification",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 80]
+    },
+    {
+      "parameters": { "rule": { "interval": [{ "field": "minutes", "minutesInterval": 1 }] } },
+      "id": "30b428ea-f628-4cc0-a4ea-5fd2209786d2",
+      "name": "Poll for New Findings",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 280]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.PROCUREMATCH_API_BASE_URL || 'http://invoice-match-desk:8792') + '/api/workflows/outbox/claim' }}",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "X-Workflow-Key", "value": "={{ $env.WORKFLOW_API_KEY }}" }
+        ] },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { worker_id: 'n8n-finding-assignment', limit: 20, event_types: ['finding.created'] } }}",
+        "options": { "timeout": 30000 }
+      },
+      "id": "f89cb612-8f8a-433c-8f36-99b1513d7bfd",
+      "name": "Claim New Finding Events",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 280],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "const events = Array.isArray($json.events) ? $json.events : [];\nreturn events.filter(e => e.event_type === 'finding.created').map(e => ({ json: { event_id: e.event_id, worker_id: 'n8n-finding-assignment', idempotency_key: e.idempotency_key }, pairedItem: { item: 0 } }));"
+      },
+      "id": "5a1a87d6-b33a-46ec-8912-a25bfbaed72c",
+      "name": "Prepare Assignment Inbox Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 280]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.PROCUREMATCH_API_BASE_URL || 'http://invoice-match-desk:8792') + '/api/workflows/outbox/' + $json.event_id + '/ack' }}",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "X-Workflow-Key", "value": "={{ $env.WORKFLOW_API_KEY }}" }
+        ] },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { worker_id: $json.worker_id, outcome: 'simulated' } }}",
+        "options": { "timeout": 30000 }
+      },
+      "id": "00434c30-f023-4686-b690-68b45bdd214d",
+      "name": "Save Assignment to Local Inbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 280],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.PROCUREMATCH_API_BASE_URL || 'http://invoice-match-desk:8792') + '/api/workflows/outbox/' + $('Prepare Assignment Inbox Message').item.json.event_id + '/retry' }}",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "X-Workflow-Key", "value": "={{ $env.WORKFLOW_API_KEY }}" }
+        ] },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { worker_id: $('Prepare Assignment Inbox Message').item.json.worker_id, error: $json.error?.message || $json.message || 'Inbox write failed' } }}",
+        "options": { "timeout": 30000 }
+      },
+      "id": "fe847f34-796a-451b-aa3a-5e07c59f795f",
+      "name": "Schedule Assignment Retry",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1180, 430]
+    }
+  ],
+  "connections": {
+    "Run Now for Verification": { "main": [[{ "node": "Claim New Finding Events", "type": "main", "index": 0 }]] },
+    "Poll for New Findings": { "main": [[{ "node": "Claim New Finding Events", "type": "main", "index": 0 }]] },
+    "Claim New Finding Events": { "main": [[{ "node": "Prepare Assignment Inbox Message", "type": "main", "index": 0 }]] },
+    "Prepare Assignment Inbox Message": { "main": [[{ "node": "Save Assignment to Local Inbox", "type": "main", "index": 0 }]] },
+    "Save Assignment to Local Inbox": { "main": [[], [{ "node": "Schedule Assignment Retry", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false
+  },
+  "versionId": "29e137fe-6802-4a39-a53b-a0cd02427b6b",
+  "meta": { "templateCredsSetupCompleted": true },
+  "tags": []
+}

@@ -1,0 +1,9 @@
+__pycache__/
+.env*
+!.env.example
+.venv/
+
+# Power BI Desktop caches and machine-specific validation output
+**/.pbi/
+powerbi/validation-output/
+powerbi/model-design/

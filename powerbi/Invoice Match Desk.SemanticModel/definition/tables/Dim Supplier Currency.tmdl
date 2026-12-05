@@ -1,0 +1,31 @@
+table 'Dim Supplier Currency'
+	lineageTag: 815576b6-3229-4c65-b112-616ee950c60a
+
+	column 'supplier_currency_key'
+		dataType: string
+		lineageTag: 8c5f00d8-c8b8-4af6-ba15-8804f74f3579
+		summarizeBy: none
+		sourceColumn: supplier_currency_key
+
+	column 'supplier'
+		dataType: string
+		lineageTag: 36714f41-b9b2-49a3-aba0-97033d05641e
+		summarizeBy: none
+		sourceColumn: supplier
+
+	column 'currency'
+		dataType: string
+		lineageTag: 30ad4162-1433-4463-8113-2dd169841e5a
+		summarizeBy: none
+		sourceColumn: currency
+
+	partition 'Dim Supplier Currency' = m
+		mode: import
+		source =
+			let
+			    Source = PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT DISTINCT lower(btrim(supplier)) || '|' || currency AS supplier_currency_key, supplier, currency FROM supplier_performance ORDER BY supplier, currency"]),
+			    Typed = Source
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table
