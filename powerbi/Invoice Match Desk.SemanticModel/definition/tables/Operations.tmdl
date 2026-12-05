@@ -1,4 +1,4 @@
-table 'Operations'
+table Operations
 	lineageTag: 3d1e4804-e5a9-476e-85b0-557b6504bf4c
 
 	/// Distinct invoice revisions currently represented in the operations view.
@@ -46,152 +46,152 @@ table 'Operations'
 		formatString: #,0.00
 		lineageTag: ff789d5e-cf4c-44f1-9fd8-9f17b937800f
 
-	column 'invoice_id'
+	column invoice_id
 		dataType: string
 		lineageTag: 877baccf-cd87-4f03-a0a0-c6077b828f67
 		summarizeBy: none
 		sourceColumn: invoice_id
 
-	column 'document_id'
+	column document_id
 		dataType: string
 		lineageTag: 0c4e34db-5263-4825-9f13-b164a013f2f6
 		summarizeBy: none
 		sourceColumn: document_id
 
-	column 'revision'
+	column revision
 		dataType: int64
 		lineageTag: c5f1b3c2-990d-41b7-bbf3-38af94587e8e
 		summarizeBy: none
 		sourceColumn: revision
 
-	column 'supplier'
+	column supplier
 		dataType: string
 		lineageTag: b857ed23-03fd-408e-ae56-1a4b1bd550e3
 		summarizeBy: none
 		sourceColumn: supplier
 
-	column 'invoice_no'
+	column invoice_no
 		dataType: string
 		lineageTag: 1802e302-2342-49d4-971b-a40cdae35ef4
 		summarizeBy: none
 		sourceColumn: invoice_no
 
-	column 'invoice_date'
+	column invoice_date
 		dataType: dateTime
 		lineageTag: e4844a17-576c-4aaf-a71a-ed64ae31452b
 		summarizeBy: none
 		sourceColumn: invoice_date
 
-	column 'currency'
+	column currency
 		dataType: string
 		lineageTag: 3b74f695-98cd-4da4-aab9-1dd940d95214
 		summarizeBy: none
 		sourceColumn: currency
 
-	column 'status'
+	column status
 		dataType: string
 		lineageTag: 1292bfb5-fec1-48c7-9ab0-91d09116fdd7
 		summarizeBy: none
 		sourceColumn: status
 
-	column 'owner'
+	column owner
 		dataType: string
 		lineageTag: d97c3a6d-f007-4b92-9058-8fdcedc35d75
 		summarizeBy: none
 		sourceColumn: owner
 
-	column 'imported_at'
+	column imported_at
 		dataType: dateTime
 		lineageTag: 7a153b2d-f2e8-45fa-b7b2-0aa935b51363
 		summarizeBy: none
 		sourceColumn: imported_at
 
-	column 'status_changed_at'
+	column status_changed_at
 		dataType: dateTime
 		lineageTag: 1424d19e-7efc-47cb-96da-6db2b1822087
 		summarizeBy: none
 		sourceColumn: status_changed_at
 
-	column 'first_pass_outcome'
+	column first_pass_outcome
 		dataType: string
 		lineageTag: 4bc7cbb5-c7ef-4056-bb24-31da676da0c6
 		summarizeBy: none
 		sourceColumn: first_pass_outcome
 
-	column 'first_pass_line_count'
+	column first_pass_line_count
 		dataType: int64
 		lineageTag: af07e441-208e-4aa8-9c56-8adc6ab912e0
 		summarizeBy: none
 		sourceColumn: first_pass_line_count
 
-	column 'first_pass_matched_lines'
+	column first_pass_matched_lines
 		dataType: int64
 		lineageTag: 9d2c26df-505d-4d46-b61a-3692527dac84
 		summarizeBy: none
 		sourceColumn: first_pass_matched_lines
 
-	column 'invoice_cents'
+	column invoice_cents
 		dataType: int64
 		lineageTag: 7c0fe155-25a3-433f-a982-7c07e0495e2b
 		summarizeBy: none
 		sourceColumn: invoice_cents
 
-	column 'line_count'
+	column line_count
 		dataType: int64
 		lineageTag: dd1309fb-a866-4a51-b37c-34d97902bca0
 		summarizeBy: none
 		sourceColumn: line_count
 
-	column 'open_findings'
+	column open_findings
 		dataType: int64
 		lineageTag: c4b740ac-6728-4035-8fd5-e3a47511b864
 		summarizeBy: none
 		sourceColumn: open_findings
 
-	column 'resolved_findings'
+	column resolved_findings
 		dataType: int64
 		lineageTag: 8819b370-7b77-4fc8-befe-24a47fa903f5
 		summarizeBy: none
 		sourceColumn: resolved_findings
 
-	column 'overridden_findings'
+	column overridden_findings
 		dataType: int64
 		lineageTag: 72f66089-3b27-4b56-95ac-32e47c80f16b
 		summarizeBy: none
 		sourceColumn: overridden_findings
 
-	column 'finding_owners'
+	column finding_owners
 		dataType: string
 		lineageTag: 44a63fa3-2d16-495c-b89a-18affc7d427e
 		summarizeBy: none
 		sourceColumn: finding_owners
 
-	column 'finding_reasons'
+	column finding_reasons
 		dataType: string
 		lineageTag: 4dab8207-716b-4f07-9a77-fc6f308fb40b
 		summarizeBy: none
 		sourceColumn: finding_reasons
 
-	column 'latest_finding_resolution_at'
+	column latest_finding_resolution_at
 		dataType: dateTime
 		lineageTag: e1f29e99-68b0-4ef8-ba95-27aece835f7d
 		summarizeBy: none
 		sourceColumn: latest_finding_resolution_at
 
-	column 'supplier_currency_key'
+	column supplier_currency_key
 		dataType: string
 		lineageTag: b7fa4dc5-b41f-4e9b-b05f-c840d05bc7d1
 		summarizeBy: none
 		sourceColumn: supplier_currency_key
 
-	partition 'Operations' = m
+	partition Operations = m
 		mode: import
 		source =
-			let
-			    Source = if pDataMode = "Snapshot" then Table.TransformColumnTypes(#table({"invoice_id", "document_id", "revision", "supplier", "invoice_no", "invoice_date", "currency", "status", "owner", "imported_at", "status_changed_at", "first_pass_outcome", "first_pass_line_count", "first_pass_matched_lines", "invoice_cents", "line_count", "open_findings", "resolved_findings", "overridden_findings", "finding_owners", "finding_reasons", "latest_finding_resolution_at"}, {{"D-001::r1", "D-001", 1, "Atlas Office", "AO-053", #datetime(2026, 11, 2, 0, 0, 0), "USD", "matched", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "matched", 2, 2, 294000, 2, 0, 0, 0, "", "", null}, {"D-002::r1", "D-002", 1, "Atlas Office", "AO-054", #datetime(2026, 11, 5, 0, 0, 0), "USD", "matched", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "matched", 1, 1, 96000, 1, 0, 0, 0, "", "", null}, {"D-003::r1", "D-003", 1, "Atlas Office", "AO-053", #datetime(2026, 11, 6, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 144000, 1, 1, 0, 0, "Purchasing", "Duplicate invoice", null}, {"D-004::r1", "D-004", 1, "Delta Components", "DC-055", #datetime(2026, 11, 6, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 600000, 1, 1, 0, 0, "Warehouse", "Receipt shortfall", null}, {"D-005::r1", "D-005", 1, "Cedar Logistics", "CL-017", #datetime(2026, 11, 6, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 393000, 1, 1, 0, 0, "Finance", "Unit price mismatch", null}, {"D-006::r1", "D-006", 1, "Blue Harbor", "BH-028", #datetime(2026, 11, 6, 0, 0, 0), "USD", "matched", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "matched", 1, 1, 260000, 1, 0, 0, 0, "", "", null}, {"D-007::r1", "D-007", 1, "Atlas Office", "AO-056", #datetime(2026, 11, 7, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 106750, 1, 2, 0, 0, "Purchasing, Warehouse", "Exceeds order, Receipt shortfall", null}, {"D-008::r1", "D-008", 1, "Atlas Office", "AO-057", #datetime(2026, 11, 7, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 15200, 1, 1, 0, 0, "Purchasing", "Missing PO line", null}, {"D-009::r1", "D-009", 1, "Delta Components", "DC-056", #datetime(2026, 11, 8, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 21000, 1, 1, 0, 0, "Purchasing", "Supplier mismatch", null}, {"PM-200::r1", "PM-200", 1, "Meridian Components", "MC-5200", #datetime(2026, 11, 10, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 520000, 1, 2, 0, 0, "Finance, Warehouse", "Receipt shortfall, Unit price mismatch", null}}), {{"invoice_id", type text}, {"document_id", type text}, {"revision", Int64.Type}, {"supplier", type text}, {"invoice_no", type text}, {"invoice_date", type datetime}, {"currency", type text}, {"status", type text}, {"owner", type text}, {"imported_at", type datetime}, {"status_changed_at", type datetime}, {"first_pass_outcome", type text}, {"first_pass_line_count", Int64.Type}, {"first_pass_matched_lines", Int64.Type}, {"invoice_cents", Int64.Type}, {"line_count", Int64.Type}, {"open_findings", Int64.Type}, {"resolved_findings", Int64.Type}, {"overridden_findings", Int64.Type}, {"finding_owners", type text}, {"finding_reasons", type text}, {"latest_finding_resolution_at", type datetime}}) else PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT invoice_id, document_id, revision, supplier, invoice_no, invoice_date, currency, status, owner, imported_at, status_changed_at, first_pass_outcome, first_pass_line_count, first_pass_matched_lines, invoice_cents, line_count, open_findings, resolved_findings, overridden_findings, array_to_string(finding_owners, ', ') AS finding_owners, array_to_string(finding_reasons, ', ') AS finding_reasons, latest_finding_resolution_at FROM operations_reporting"]),
-			    AddedKey = Table.AddColumn(Source, "supplier_currency_key", each Text.Lower(Text.Trim([supplier])) & "|" & [currency], type text),
-			    Typed = AddedKey
-			in
-			    Typed
+				let
+				    Source = if pDataMode = "Snapshot" then Table.TransformColumnTypes(#table({"invoice_id", "document_id", "revision", "supplier", "invoice_no", "invoice_date", "currency", "status", "owner", "imported_at", "status_changed_at", "first_pass_outcome", "first_pass_line_count", "first_pass_matched_lines", "invoice_cents", "line_count", "open_findings", "resolved_findings", "overridden_findings", "finding_owners", "finding_reasons", "latest_finding_resolution_at"}, {{"D-001::r1", "D-001", 1, "Atlas Office", "AO-053", #datetime(2026, 11, 2, 0, 0, 0), "USD", "matched", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "matched", 2, 2, 294000, 2, 0, 0, 0, "", "", null}, {"D-002::r1", "D-002", 1, "Atlas Office", "AO-054", #datetime(2026, 11, 5, 0, 0, 0), "USD", "matched", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "matched", 1, 1, 96000, 1, 0, 0, 0, "", "", null}, {"D-003::r1", "D-003", 1, "Atlas Office", "AO-053", #datetime(2026, 11, 6, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 144000, 1, 1, 0, 0, "Purchasing", "Duplicate invoice", null}, {"D-004::r1", "D-004", 1, "Delta Components", "DC-055", #datetime(2026, 11, 6, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 600000, 1, 1, 0, 0, "Warehouse", "Receipt shortfall", null}, {"D-005::r1", "D-005", 1, "Cedar Logistics", "CL-017", #datetime(2026, 11, 6, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 393000, 1, 1, 0, 0, "Finance", "Unit price mismatch", null}, {"D-006::r1", "D-006", 1, "Blue Harbor", "BH-028", #datetime(2026, 11, 6, 0, 0, 0), "USD", "matched", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "matched", 1, 1, 260000, 1, 0, 0, 0, "", "", null}, {"D-007::r1", "D-007", 1, "Atlas Office", "AO-056", #datetime(2026, 11, 7, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 106750, 1, 2, 0, 0, "Purchasing, Warehouse", "Exceeds order, Receipt shortfall", null}, {"D-008::r1", "D-008", 1, "Atlas Office", "AO-057", #datetime(2026, 11, 7, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 15200, 1, 1, 0, 0, "Purchasing", "Missing PO line", null}, {"D-009::r1", "D-009", 1, "Delta Components", "DC-056", #datetime(2026, 11, 8, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 21000, 1, 1, 0, 0, "Purchasing", "Supplier mismatch", null}, {"PM-200::r1", "PM-200", 1, "Meridian Components", "MC-5200", #datetime(2026, 11, 10, 0, 0, 0), "USD", "pending_review", "Unassigned", #datetime(2026, 12, 5, 15, 13, 12), #datetime(2026, 12, 5, 15, 13, 12), "exception", 1, 0, 520000, 1, 2, 0, 0, "Finance, Warehouse", "Receipt shortfall, Unit price mismatch", null}}), {{"invoice_id", type text}, {"document_id", type text}, {"revision", Int64.Type}, {"supplier", type text}, {"invoice_no", type text}, {"invoice_date", type datetime}, {"currency", type text}, {"status", type text}, {"owner", type text}, {"imported_at", type datetime}, {"status_changed_at", type datetime}, {"first_pass_outcome", type text}, {"first_pass_line_count", Int64.Type}, {"first_pass_matched_lines", Int64.Type}, {"invoice_cents", Int64.Type}, {"line_count", Int64.Type}, {"open_findings", Int64.Type}, {"resolved_findings", Int64.Type}, {"overridden_findings", Int64.Type}, {"finding_owners", type text}, {"finding_reasons", type text}, {"latest_finding_resolution_at", type datetime}}) else PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT invoice_id, document_id, revision, supplier, invoice_no, invoice_date, currency, status, owner, imported_at, status_changed_at, first_pass_outcome, first_pass_line_count, first_pass_matched_lines, invoice_cents, line_count, open_findings, resolved_findings, overridden_findings, array_to_string(finding_owners, ', ') AS finding_owners, array_to_string(finding_reasons, ', ') AS finding_reasons, latest_finding_resolution_at FROM operations_reporting"]),
+				    AddedKey = Table.AddColumn(Source, "supplier_currency_key", each Text.Lower(Text.Trim([supplier])) & "|" & [currency], type text),
+				    Typed = AddedKey
+				in
+				    Typed
 
 	annotation PBI_ResultType = Table

@@ -6,7 +6,8 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Operations","Supplier Performance","Match Evidence","Dim Supplier Currency","Finding Detail"]
+annotation PBI_QueryOrder = ["Operations","Supplier Performance","Match Evidence","Dim Supplier Currency","Finding Detail","pServer","pDatabase","pDataMode"]
+
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table Operations
@@ -14,19 +15,3 @@ ref table 'Supplier Performance'
 ref table 'Match Evidence'
 ref table 'Dim Supplier Currency'
 ref table 'Finding Detail'
-
-relationship 'Operations Supplier Currency'
-	fromColumn: Operations.supplier_currency_key
-	toColumn: 'Dim Supplier Currency'.supplier_currency_key
-
-relationship 'Supplier Performance Supplier Currency'
-	fromColumn: 'Supplier Performance'.supplier_currency_key
-	toColumn: 'Dim Supplier Currency'.supplier_currency_key
-
-relationship 'Match Evidence Supplier Currency'
-	fromColumn: 'Match Evidence'.supplier_currency_key
-	toColumn: 'Dim Supplier Currency'.supplier_currency_key
-
-relationship 'Finding Detail by Invoice'
-	fromColumn: 'Finding Detail'.invoice_id
-	toColumn: Operations.invoice_id

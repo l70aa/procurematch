@@ -16,121 +16,121 @@ table 'Match Evidence'
 		formatString: 0.0%
 		lineageTag: 7554e4cb-690d-461a-b74a-bdf73d680807
 
-	column 'invoice_id'
+	column invoice_id
 		dataType: string
 		lineageTag: 17861c32-94ea-409c-8000-f501d7e949cf
 		summarizeBy: none
 		sourceColumn: invoice_id
 
-	column 'document_id'
+	column document_id
 		dataType: string
 		lineageTag: 75a28026-cf07-4bbe-8dc8-686fb6fe4a0f
 		summarizeBy: none
 		sourceColumn: document_id
 
-	column 'invoice_no'
+	column invoice_no
 		dataType: string
 		lineageTag: 54beae3e-a7ec-4d0a-b868-eb45aa2553b4
 		summarizeBy: none
 		sourceColumn: invoice_no
 
-	column 'invoice_date'
+	column invoice_date
 		dataType: dateTime
 		lineageTag: b4cc2702-4766-48a1-a254-86021ae61551
 		summarizeBy: none
 		sourceColumn: invoice_date
 
-	column 'supplier'
+	column supplier
 		dataType: string
 		lineageTag: 4b457243-0955-47ca-a588-1892e7ef4eac
 		summarizeBy: none
 		sourceColumn: supplier
 
-	column 'currency'
+	column currency
 		dataType: string
 		lineageTag: c790cbbf-8dbe-48e2-97b6-5718b163dab3
 		summarizeBy: none
 		sourceColumn: currency
 
-	column 'owner'
+	column owner
 		dataType: string
 		lineageTag: 9a0851e7-b18f-489c-8e0f-1c8c92560afa
 		summarizeBy: none
 		sourceColumn: owner
 
-	column 'outcome'
+	column outcome
 		dataType: string
 		lineageTag: 84ba96f2-ce0b-4b7a-a26b-9d140ec0f816
 		summarizeBy: none
 		sourceColumn: outcome
 
-	column 'invoice_cents'
+	column invoice_cents
 		dataType: int64
 		lineageTag: 1ed96c7f-2f34-4b84-821c-863eccbd94a0
 		summarizeBy: none
 		sourceColumn: invoice_cents
 
-	column 'price_variance_cents'
+	column price_variance_cents
 		dataType: int64
 		lineageTag: c22f42b1-5b84-439b-8c99-86ce80f97af9
 		summarizeBy: none
 		sourceColumn: price_variance_cents
 
-	column 'has_exception'
+	column has_exception
 		dataType: boolean
 		lineageTag: 149c3c1a-c69f-4ba0-b2bd-0f23aee2a5c1
 		summarizeBy: none
 		sourceColumn: has_exception
 
-	column 'is_duplicate'
+	column is_duplicate
 		dataType: boolean
 		lineageTag: 78cf0be2-2587-4376-947d-d1c7d127227d
 		summarizeBy: none
 		sourceColumn: is_duplicate
 
-	column 'is_supplier_mismatch'
+	column is_supplier_mismatch
 		dataType: boolean
 		lineageTag: abce6cb9-7ce4-4eef-82b7-0e2f351f97b9
 		summarizeBy: none
 		sourceColumn: is_supplier_mismatch
 
-	column 'is_currency_mismatch'
+	column is_currency_mismatch
 		dataType: boolean
 		lineageTag: 3ec774f6-bc38-40fb-bada-bd48d0e5aa29
 		summarizeBy: none
 		sourceColumn: is_currency_mismatch
 
-	column 'is_missing_po'
+	column is_missing_po
 		dataType: boolean
 		lineageTag: e4a539cf-30ea-4343-bb34-ff1bdbdab38f
 		summarizeBy: none
 		sourceColumn: is_missing_po
 
-	column 'is_order_exceeded'
+	column is_order_exceeded
 		dataType: boolean
 		lineageTag: 947ec670-6afc-43ed-9973-01d60ea65a98
 		summarizeBy: none
 		sourceColumn: is_order_exceeded
 
-	column 'is_receipt_shortfall'
+	column is_receipt_shortfall
 		dataType: boolean
 		lineageTag: 9333f847-6e46-4825-89d0-8b5bc8f3e58b
 		summarizeBy: none
 		sourceColumn: is_receipt_shortfall
 
-	column 'is_price_mismatch'
+	column is_price_mismatch
 		dataType: boolean
 		lineageTag: 9d6e201b-b5e0-42fb-93eb-b6554badb87f
 		summarizeBy: none
 		sourceColumn: is_price_mismatch
 
-	column 'confidence'
+	column confidence
 		dataType: double
 		lineageTag: 1f02df18-d8bb-487a-a061-339698640d7a
 		summarizeBy: none
 		sourceColumn: confidence
 
-	column 'supplier_currency_key'
+	column supplier_currency_key
 		dataType: string
 		lineageTag: 38a9b008-aa1d-4a3d-bf04-b975d82a032b
 		summarizeBy: none
@@ -139,11 +139,11 @@ table 'Match Evidence'
 	partition 'Match Evidence' = m
 		mode: import
 		source =
-			let
-			    Source = if pDataMode = "Snapshot" then Table.TransformColumnTypes(#table({"invoice_id", "document_id", "invoice_no", "invoice_date", "supplier", "currency", "owner", "outcome", "invoice_cents", "price_variance_cents", "has_exception", "is_duplicate", "is_supplier_mismatch", "is_currency_mismatch", "is_missing_po", "is_order_exceeded", "is_receipt_shortfall", "is_price_mismatch", "confidence"}, {{"D-001::r1", "D-001", "AO-053", #datetime(2026, 11, 2, 0, 0, 0), "Atlas Office", "USD", "Unassigned", "Matched", 144000, 0, false, false, false, false, false, false, false, false, 1.00}, {"D-001::r1", "D-001", "AO-053", #datetime(2026, 11, 2, 0, 0, 0), "Atlas Office", "USD", "Unassigned", "Matched", 150000, 0, false, false, false, false, false, false, false, false, 1.00}, {"D-002::r1", "D-002", "AO-054", #datetime(2026, 11, 5, 0, 0, 0), "Atlas Office", "USD", "Unassigned", "Matched", 96000, 0, false, false, false, false, false, false, false, false, 1.00}, {"D-003::r1", "D-003", "AO-053", #datetime(2026, 11, 6, 0, 0, 0), "Atlas Office", "USD", "Unassigned", "Duplicate invoice", 144000, 0, true, true, false, false, false, false, false, false, 0.20}, {"D-004::r1", "D-004", "DC-055", #datetime(2026, 11, 6, 0, 0, 0), "Delta Components", "USD", "Unassigned", "Receipt shortfall", 600000, 0, true, false, false, false, false, false, true, false, 0.60}, {"D-005::r1", "D-005", "CL-017", #datetime(2026, 11, 6, 0, 0, 0), "Cedar Logistics", "USD", "Unassigned", "Unit price mismatch", 393000, 13000, true, false, false, false, false, false, false, true, 0.72}, {"D-006::r1", "D-006", "BH-028", #datetime(2026, 11, 6, 0, 0, 0), "Blue Harbor", "USD", "Unassigned", "Matched", 260000, 0, false, false, false, false, false, false, false, false, 1.00}, {"D-007::r1", "D-007", "AO-056", #datetime(2026, 11, 7, 0, 0, 0), "Atlas Office", "USD", "Unassigned", "Exceeds order", 106750, 0, true, false, false, false, false, true, true, false, 0.55}, {"D-008::r1", "D-008", "AO-057", #datetime(2026, 11, 7, 0, 0, 0), "Atlas Office", "USD", "Unassigned", "Missing PO line", 15200, null, true, false, false, false, true, false, false, false, 0.35}, {"D-009::r1", "D-009", "DC-056", #datetime(2026, 11, 8, 0, 0, 0), "Delta Components", "USD", "Unassigned", "Supplier mismatch", 21000, null, true, false, true, false, false, false, false, false, 0.45}, {"PM-200::r1", "PM-200", "MC-5200", #datetime(2026, 11, 10, 0, 0, 0), "Meridian Components", "USD", "Unassigned", "Receipt shortfall", 520000, 20000, true, false, false, false, false, false, true, true, 0.60}}), {{"invoice_id", type text}, {"document_id", type text}, {"invoice_no", type text}, {"invoice_date", type datetime}, {"supplier", type text}, {"currency", type text}, {"owner", type text}, {"outcome", type text}, {"invoice_cents", Int64.Type}, {"price_variance_cents", Int64.Type}, {"has_exception", type logical}, {"is_duplicate", type logical}, {"is_supplier_mismatch", type logical}, {"is_currency_mismatch", type logical}, {"is_missing_po", type logical}, {"is_order_exceeded", type logical}, {"is_receipt_shortfall", type logical}, {"is_price_mismatch", type logical}, {"confidence", type number}}) else PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT invoice_id, document_id, invoice_no, invoice_date, supplier, currency, owner, outcome, invoice_cents, price_variance_cents, has_exception, is_duplicate, is_supplier_mismatch, is_currency_mismatch, is_missing_po, is_order_exceeded, is_receipt_shortfall, is_price_mismatch, confidence FROM match_evidence"]),
-			    AddedKey = Table.AddColumn(Source, "supplier_currency_key", each Text.Lower(Text.Trim([supplier])) & "|" & [currency], type text),
-			    Typed = AddedKey
-			in
-			    Typed
+				let
+				    Source = if pDataMode = "Snapshot" then Table.TransformColumnTypes(#table({"invoice_id", "document_id", "invoice_no", "invoice_date", "supplier", "currency", "owner", "outcome", "invoice_cents", "price_variance_cents", "has_exception", "is_duplicate", "is_supplier_mismatch", "is_currency_mismatch", "is_missing_po", "is_order_exceeded", "is_receipt_shortfall", "is_price_mismatch", "confidence"}, {{"D-001::r1", "D-001", "AO-053", #datetime(2026, 11, 2, 0, 0, 0), "Atlas Office", "USD", "Unassigned", "Matched", 144000, 0, false, false, false, false, false, false, false, false, 1.00}, {"D-001::r1", "D-001", "AO-053", #datetime(2026, 11, 2, 0, 0, 0), "Atlas Office", "USD", "Unassigned", "Matched", 150000, 0, false, false, false, false, false, false, false, false, 1.00}, {"D-002::r1", "D-002", "AO-054", #datetime(2026, 11, 5, 0, 0, 0), "Atlas Office", "USD", "Unassigned", "Matched", 96000, 0, false, false, false, false, false, false, false, false, 1.00}, {"D-003::r1", "D-003", "AO-053", #datetime(2026, 11, 6, 0, 0, 0), "Atlas Office", "USD", "Unassigned", "Duplicate invoice", 144000, 0, true, true, false, false, false, false, false, false, 0.20}, {"D-004::r1", "D-004", "DC-055", #datetime(2026, 11, 6, 0, 0, 0), "Delta Components", "USD", "Unassigned", "Receipt shortfall", 600000, 0, true, false, false, false, false, false, true, false, 0.60}, {"D-005::r1", "D-005", "CL-017", #datetime(2026, 11, 6, 0, 0, 0), "Cedar Logistics", "USD", "Unassigned", "Unit price mismatch", 393000, 13000, true, false, false, false, false, false, false, true, 0.72}, {"D-006::r1", "D-006", "BH-028", #datetime(2026, 11, 6, 0, 0, 0), "Blue Harbor", "USD", "Unassigned", "Matched", 260000, 0, false, false, false, false, false, false, false, false, 1.00}, {"D-007::r1", "D-007", "AO-056", #datetime(2026, 11, 7, 0, 0, 0), "Atlas Office", "USD", "Unassigned", "Exceeds order", 106750, 0, true, false, false, false, false, true, true, false, 0.55}, {"D-008::r1", "D-008", "AO-057", #datetime(2026, 11, 7, 0, 0, 0), "Atlas Office", "USD", "Unassigned", "Missing PO line", 15200, null, true, false, false, false, true, false, false, false, 0.35}, {"D-009::r1", "D-009", "DC-056", #datetime(2026, 11, 8, 0, 0, 0), "Delta Components", "USD", "Unassigned", "Supplier mismatch", 21000, null, true, false, true, false, false, false, false, false, 0.45}, {"PM-200::r1", "PM-200", "MC-5200", #datetime(2026, 11, 10, 0, 0, 0), "Meridian Components", "USD", "Unassigned", "Receipt shortfall", 520000, 20000, true, false, false, false, false, false, true, true, 0.60}}), {{"invoice_id", type text}, {"document_id", type text}, {"invoice_no", type text}, {"invoice_date", type datetime}, {"supplier", type text}, {"currency", type text}, {"owner", type text}, {"outcome", type text}, {"invoice_cents", Int64.Type}, {"price_variance_cents", Int64.Type}, {"has_exception", type logical}, {"is_duplicate", type logical}, {"is_supplier_mismatch", type logical}, {"is_currency_mismatch", type logical}, {"is_missing_po", type logical}, {"is_order_exceeded", type logical}, {"is_receipt_shortfall", type logical}, {"is_price_mismatch", type logical}, {"confidence", type number}}) else PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT invoice_id, document_id, invoice_no, invoice_date, supplier, currency, owner, outcome, invoice_cents, price_variance_cents, has_exception, is_duplicate, is_supplier_mismatch, is_currency_mismatch, is_missing_po, is_order_exceeded, is_receipt_shortfall, is_price_mismatch, confidence FROM match_evidence"]),
+				    AddedKey = Table.AddColumn(Source, "supplier_currency_key", each Text.Lower(Text.Trim([supplier])) & "|" & [currency], type text),
+				    Typed = AddedKey
+				in
+				    Typed
 
 	annotation PBI_ResultType = Table

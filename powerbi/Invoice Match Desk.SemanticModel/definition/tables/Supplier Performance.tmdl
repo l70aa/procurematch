@@ -41,67 +41,67 @@ table 'Supplier Performance'
 		formatString: #,0.00
 		lineageTag: 92f2f23d-ac49-4cde-ad55-dd8de282b891
 
-	column 'supplier'
+	column supplier
 		dataType: string
 		lineageTag: cd2db30d-9938-4a66-90f8-ad71e3132909
 		summarizeBy: none
 		sourceColumn: supplier
 
-	column 'currency'
+	column currency
 		dataType: string
 		lineageTag: 61b04d3f-752b-4762-8a88-0cfe60f005a9
 		summarizeBy: none
 		sourceColumn: currency
 
-	column 'invoice_count'
+	column invoice_count
 		dataType: int64
 		lineageTag: 0ffd2a71-759a-4f92-b2df-229de1e115d4
 		summarizeBy: none
 		sourceColumn: invoice_count
 
-	column 'line_count'
+	column line_count
 		dataType: int64
 		lineageTag: 2e9895e1-d476-4e3b-9b9f-28d791785b8b
 		summarizeBy: none
 		sourceColumn: line_count
 
-	column 'matched_lines'
+	column matched_lines
 		dataType: int64
 		lineageTag: aa5fd683-4e39-4a3b-bf8d-ba0dce5b62a5
 		summarizeBy: none
 		sourceColumn: matched_lines
 
-	column 'exception_lines'
+	column exception_lines
 		dataType: int64
 		lineageTag: 83ff1fec-721e-429a-bd1c-c9e2498a80ec
 		summarizeBy: none
 		sourceColumn: exception_lines
 
-	column 'duplicate_invoice_lines'
+	column duplicate_invoice_lines
 		dataType: int64
 		lineageTag: 817bac88-b230-47d3-9be9-3924cd7c268e
 		summarizeBy: none
 		sourceColumn: duplicate_invoice_lines
 
-	column 'invoice_cents'
+	column invoice_cents
 		dataType: int64
 		lineageTag: 3b34c1b3-226f-47b0-85ef-c12f329e421b
 		summarizeBy: none
 		sourceColumn: invoice_cents
 
-	column 'price_variance_cents'
+	column price_variance_cents
 		dataType: int64
 		lineageTag: f43bee2f-7e7f-4c25-a523-8dfbe00a03c4
 		summarizeBy: none
 		sourceColumn: price_variance_cents
 
-	column 'match_rate'
+	column match_rate
 		dataType: double
 		lineageTag: 6dc163c6-5bd1-45fd-930b-159ee1c63246
 		summarizeBy: none
 		sourceColumn: match_rate
 
-	column 'supplier_currency_key'
+	column supplier_currency_key
 		dataType: string
 		lineageTag: 6fb61ede-348f-487e-99cc-df970a0081fb
 		summarizeBy: none
@@ -110,11 +110,11 @@ table 'Supplier Performance'
 	partition 'Supplier Performance' = m
 		mode: import
 		source =
-			let
-			    Source = if pDataMode = "Snapshot" then Table.TransformColumnTypes(#table({"supplier", "currency", "invoice_count", "line_count", "matched_lines", "exception_lines", "duplicate_invoice_lines", "invoice_cents", "price_variance_cents", "match_rate"}, {{"Atlas Office", "USD", 5, 6, 3, 3, 1, 655950, 0, 0.50000000000000000000}, {"Blue Harbor", "USD", 1, 1, 1, 0, 0, 260000, 0, 1.00000000000000000000}, {"Cedar Logistics", "USD", 1, 1, 0, 1, 0, 393000, 13000, 0E-20}, {"Delta Components", "USD", 2, 2, 0, 2, 0, 621000, 0, 0E-20}, {"Meridian Components", "USD", 1, 1, 0, 1, 0, 520000, 20000, 0E-20}}), {{"supplier", type text}, {"currency", type text}, {"invoice_count", Int64.Type}, {"line_count", Int64.Type}, {"matched_lines", Int64.Type}, {"exception_lines", Int64.Type}, {"duplicate_invoice_lines", Int64.Type}, {"invoice_cents", Int64.Type}, {"price_variance_cents", Int64.Type}, {"match_rate", type number}}) else PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT supplier, currency, invoice_count, line_count, matched_lines, exception_lines, duplicate_invoice_lines, invoice_cents, price_variance_cents, match_rate FROM supplier_performance"]),
-			    AddedKey = Table.AddColumn(Source, "supplier_currency_key", each Text.Lower(Text.Trim([supplier])) & "|" & [currency], type text),
-			    Typed = AddedKey
-			in
-			    Typed
+				let
+				    Source = if pDataMode = "Snapshot" then Table.TransformColumnTypes(#table({"supplier", "currency", "invoice_count", "line_count", "matched_lines", "exception_lines", "duplicate_invoice_lines", "invoice_cents", "price_variance_cents", "match_rate"}, {{"Atlas Office", "USD", 5, 6, 3, 3, 1, 655950, 0, 0.50000000000000000000}, {"Blue Harbor", "USD", 1, 1, 1, 0, 0, 260000, 0, 1.00000000000000000000}, {"Cedar Logistics", "USD", 1, 1, 0, 1, 0, 393000, 13000, 0E-20}, {"Delta Components", "USD", 2, 2, 0, 2, 0, 621000, 0, 0E-20}, {"Meridian Components", "USD", 1, 1, 0, 1, 0, 520000, 20000, 0E-20}}), {{"supplier", type text}, {"currency", type text}, {"invoice_count", Int64.Type}, {"line_count", Int64.Type}, {"matched_lines", Int64.Type}, {"exception_lines", Int64.Type}, {"duplicate_invoice_lines", Int64.Type}, {"invoice_cents", Int64.Type}, {"price_variance_cents", Int64.Type}, {"match_rate", type number}}) else PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT supplier, currency, invoice_count, line_count, matched_lines, exception_lines, duplicate_invoice_lines, invoice_cents, price_variance_cents, match_rate FROM supplier_performance"]),
+				    AddedKey = Table.AddColumn(Source, "supplier_currency_key", each Text.Lower(Text.Trim([supplier])) & "|" & [currency], type text),
+				    Typed = AddedKey
+				in
+				    Typed
 
 	annotation PBI_ResultType = Table

@@ -1,5 +1,14 @@
 expression pServer = "127.0.0.1:55439" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+	lineageTag: ba16f36c-1fec-4096-9503-288059d9c658
+
+	annotation PBI_ResultType = Text
 
 expression pDatabase = "procurematch" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+	lineageTag: 3664755b-f9da-45af-b1e9-4df96bb7fba1
+
+	annotation PBI_ResultType = Text
 
 expression pDataMode = "Snapshot" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+	lineageTag: 0219f90a-0997-4db0-aa7f-6d0cc820ca77
+
+	annotation PBI_ResultType = Text
