@@ -11,7 +11,7 @@ From the project directory, generate private local secrets and start the service
 docker compose up --build -d
 ```
 
-Open the ProcureMatch UI at `http://localhost:8792` and n8n at `http://localhost:5678`. Import both JSON files from `workflows/` using **Workflows → Import from File**, then activate them. The app API and PostgreSQL are published only on loopback (`127.0.0.1`); n8n reaches the app at `http://invoice-match-desk:8792`. PostgreSQL is available to local analysis tools at `localhost:55440` by default.
+Open the ProcureMatch UI at `http://localhost:8792` and n8n at `http://localhost:5678`. Complete n8n's first-run owner setup, import both JSON files from `workflows/` using **Workflows → Import from File**, then activate them. The app API and PostgreSQL are published only on loopback (`127.0.0.1`); n8n reaches the app at `http://invoice-match-desk:8792`. PostgreSQL is available to local analysis tools at `localhost:55440` by default.
 
 `WORKFLOW_API_KEY` is shared with n8n and the API. The workflows use it in the `X-Workflow-Key` header. The encryption key and all database data persist in named volumes. Keep `.env` private and do not commit it.
 
@@ -35,6 +35,12 @@ python -m unittest discover -s tests -v
 ```
 
 `docker compose down` keeps data. `docker compose down -v` removes the database volumes. The test suite validates the workflow JSON graph and Compose wiring without requiring external notification accounts.
+
+To exercise the HTTP delivery contract against your local stack, set `PM_TEST_URL` to `http://127.0.0.1:8792` and set `REVIEWER_API_KEY` and `WORKFLOW_API_KEY` in your shell to the corresponding `.env` values, then run:
+
+```powershell
+python -m unittest discover -s tests -p 'test_workflow_delivery.py' -v
+```
 
 ## Runtime verification
 

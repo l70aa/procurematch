@@ -36,6 +36,10 @@ class WorkflowDistributionTests(unittest.TestCase):
         self.assertIn("/ack", raw)
         self.assertIn("/retry", raw)
         self.assertIn("assignment", raw)
+        ack = next(n for n in workflow["nodes"] if n["name"] == "Save Assignment to Local Inbox")
+        self.assertEqual(ack["onError"], "continueErrorOutput")
+        self.assertIn("outcome: 'simulated'", ack["parameters"]["jsonBody"])
+        self.assertEqual(workflow["connections"][ack["name"]]["main"][1][0]["node"], "Schedule Assignment Retry")
 
     def test_overdue_flow_creates_reminder_and_escalation_in_local_inbox(self):
         workflow = self.load("overdue-reminders.json")
@@ -51,6 +55,10 @@ class WorkflowDistributionTests(unittest.TestCase):
         api = (ROOT / "app.py").read_text(encoding="utf-8")
         self.assertIn("'age_hours'", api)
         self.assertIn("workflow_messages", api)
+        ack = next(n for n in workflow["nodes"] if n["name"] == "Save Reminder to Local Inbox")
+        self.assertEqual(ack["onError"], "continueErrorOutput")
+        self.assertIn("outcome: 'simulated'", ack["parameters"]["jsonBody"])
+        self.assertEqual(workflow["connections"][ack["name"]]["main"][1][0]["node"], "Schedule Reminder Retry")
 
     def test_workflows_keep_deliveries_local_and_authenticate_api_calls(self):
         for filename in ("finding-assignment.json", "overdue-reminders.json"):
@@ -69,7 +77,6 @@ class WorkflowDistributionTests(unittest.TestCase):
         self.assertIn("invoice-match-desk:", compose)
         self.assertIn("n8n:", compose)
         self.assertIn("n8n-db:", compose)
-        self.assertIn("invoice_data:", compose)
         self.assertIn("n8n_data:", compose)
         self.assertIn("n8n_db:", compose)
         self.assertIn("WORKFLOW_API_KEY", compose)

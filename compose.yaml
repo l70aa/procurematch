@@ -15,8 +15,6 @@ services:
       REVIEWER_API_KEY: ${REVIEWER_API_KEY:?Set REVIEWER_API_KEY in .env}
       WORKFLOW_API_KEY: ${WORKFLOW_API_KEY:?Set WORKFLOW_API_KEY in .env}
       ENVIRONMENT: ${ENVIRONMENT:-development}
-    volumes:
-      - invoice_data:/var/lib/invoice-match
     ports:
       - "127.0.0.1:${APP_PORT:-8792}:8792"
     expose:
@@ -79,7 +77,6 @@ services:
       - internal
 
 volumes:
-  invoice_data:
   n8n_data:
   n8n_db:
 
