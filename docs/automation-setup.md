@@ -23,7 +23,7 @@ The assignment workflow polls every minute for `finding.created` events. It turn
 
 ### Overdue reminders and escalation
 
-The second workflow polls hourly for overdue events. The API creates idempotent reminders once a finding is 24 hours old and escalations at 72 hours while it remains open. The inbox message includes owner, elapsed hours, reason, due date and recommended action. Closing or resolving findings stops future overdue events.
+The second workflow polls hourly for overdue events. The API creates one idempotent reminder per open finding per day starting at 24 hours, then one escalation per day starting at 72 hours. The inbox message includes owner, elapsed hours, reason, due date and recommended action. Closing or resolving findings stops future overdue events.
 
 Read messages through `GET /api/inbox/messages`. The API maintains the local inbox; these workflows do not send external notifications.
 
