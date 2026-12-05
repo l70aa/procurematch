@@ -33,3 +33,5 @@ The base seed, before importing the flagship correction, has 10 invoice revision
 Meridian Components has one invoice line, one exception line and two findings. The line-level supplier chart and finding-level operations count therefore answer different questions.
 
 After the browser walkthrough on the clean checkout, MC-5200 revision 1 reported USD 5,200 as superseded, with zero open findings and one superseded finding. Revision 2 reported USD 5,000 as approved, with zero open findings. The pending balance should exclude both revisions after approval.
+
+Power BI Desktop successfully refreshed the embedded PostgreSQL snapshot and rendered both pages. Operations showed 10 invoices, 7 awaiting review, 9 open findings, and 36.4% first-pass match after rounding. Supplier Performance showed 5 suppliers, 7 exception lines, and 1 duplicate invoice line. These figures reconcile to the seed. The resolution-duration card was blank because the snapshot contains no resolved findings. Live PostgreSQL credential refresh and the full Docker Compose launch were not verified on this host.
