@@ -1,3 +1,5 @@
 expression pServer = "127.0.0.1:55439" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
 
 expression pDatabase = "procurematch" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+
+expression pDataMode = "Snapshot" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]

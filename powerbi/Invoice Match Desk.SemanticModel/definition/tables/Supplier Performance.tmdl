@@ -111,7 +111,7 @@ table 'Supplier Performance'
 		mode: import
 		source =
 			let
-			    Source = PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT supplier, currency, invoice_count, line_count, matched_lines, exception_lines, duplicate_invoice_lines, invoice_cents, price_variance_cents, match_rate FROM supplier_performance"]),
+			    Source = if pDataMode = "Snapshot" then Table.TransformColumnTypes(#table({"supplier", "currency", "invoice_count", "line_count", "matched_lines", "exception_lines", "duplicate_invoice_lines", "invoice_cents", "price_variance_cents", "match_rate"}, {{"Atlas Office", "USD", 5, 6, 3, 3, 1, 655950, 0, 0.50000000000000000000}, {"Blue Harbor", "USD", 1, 1, 1, 0, 0, 260000, 0, 1.00000000000000000000}, {"Cedar Logistics", "USD", 1, 1, 0, 1, 0, 393000, 13000, 0E-20}, {"Delta Components", "USD", 2, 2, 0, 2, 0, 621000, 0, 0E-20}, {"Meridian Components", "USD", 1, 1, 0, 1, 0, 520000, 20000, 0E-20}}), {{"supplier", text}, {"currency", text}, {"invoice_count", Int64.Type}, {"line_count", Int64.Type}, {"matched_lines", Int64.Type}, {"exception_lines", Int64.Type}, {"duplicate_invoice_lines", Int64.Type}, {"invoice_cents", Int64.Type}, {"price_variance_cents", Int64.Type}, {"match_rate", number}}) else PostgreSQL.Database(pServer, pDatabase, [Query = "SELECT supplier, currency, invoice_count, line_count, matched_lines, exception_lines, duplicate_invoice_lines, invoice_cents, price_variance_cents, match_rate FROM supplier_performance"]),
 			    AddedKey = Table.AddColumn(Source, "supplier_currency_key", each Text.Lower(Text.Trim([supplier])) & "|" & [currency], type text),
 			    Typed = AddedKey
 			in
